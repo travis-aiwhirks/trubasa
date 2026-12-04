@@ -1,0 +1,14 @@
+---
+import { PILLARS } from '../data/site';
+---
+<div class="pillars">
+  {PILLARS.map((p) => (
+    <article class="pillar">
+      <div class="k">{p.kicker}</div>
+      <h3>{p.name}</h3>
+      <p class="tagline">{p.tagline}</p>
+      <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+      <a class="more" href={p.href}>More about {p.name} →</a>
+    </article>
+  ))}
+</div>

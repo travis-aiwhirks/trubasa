@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const trail: [string, string][] = [['Terms', '/terms/']];
+---
+<Base title="Terms of use" description={`Terms for using trubasa.com, the website of ${SITE.legalName}.`} schema={[breadcrumbs(trail)]}>
+  <PageHero eyebrow="Legal" title="Terms of use" trail={trail} lead={`These terms cover your use of trubasa.com, operated by ${SITE.legalName}.`} />
+  <section class="tight">
+    <div class="wrap prose">
+      <p>Last updated December 4, 2026.</p>
+      <h2>General information only</h2>
+      <p>The content on this website, including blog posts, is general information. It is not accounting, tax, legal or investment advice for your situation, and reading it does not create a client relationship. Sample figures and charts are illustrations, not results.</p>
+      <h2>Engagements</h2>
+      <p>Services are provided only under a signed engagement agreement between you and {SITE.legalName}. That agreement, not this website, sets the scope, fee and terms.</p>
+      <h2>Content and links</h2>
+      <p>The text, design and logo on this site belong to {SITE.legalName}. Links to other websites are provided for convenience, and we are not responsible for their content.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

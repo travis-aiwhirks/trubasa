@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pillars from '../../components/Pillars.astro';
+import Included from '../../components/Included.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, OUTCOMES } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const trail: [string, string][] = [['Services', '/services/']];
+---
+<Base title={`${SITE.descriptor} for growing businesses`} description={`${SITE.descriptor} in ${SITE.city}, ${SITE.region}: accurate monthly books and the financial leadership of an experienced CFO, for one predictable monthly fee.`} pageType="CollectionPage" schema={[breadcrumbs(trail)]}>
+  <PageHero eyebrow="What we do" title={SITE.descriptor} trail={trail} lead={`TruBasa gives growing service-based businesses in ${SITE.area} accurate monthly books and the financial leadership of an experienced CFO, without the cost of hiring one full-time. It is one monthly engagement with two parts, for one predictable fee.`} />
+  <section class="tight">
+    <div class="wrap">
+      <h2>Two parts, one partner</h2>
+      <div class="rule"></div>
+      <p class="lead">We keep the books accurate so the advice is built on facts, and we sit at the table with you so the numbers turn into decisions.</p>
+      <div style="margin-top:30px"><Pillars /></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What you'll achieve</p>
+      <h2>What changes when you have a CFO?</h2>
+      <div class="rule"></div>
+      <div class="outcomes">
+        {OUTCOMES.map((o, i) => (
+          <article class="outcome">
+            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Included />
+  <Cta />
+</Base>

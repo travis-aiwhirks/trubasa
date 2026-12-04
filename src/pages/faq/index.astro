@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, ALL_FAQ } from '../../data/site';
+import { breadcrumbs, faqPage } from '../../lib/schema';
+const trail: [string, string][] = [['FAQ', '/faq/']];
+---
+<Base title={`${SITE.descriptor} FAQ`} description="Answers to the questions business owners ask about TruBasa: what CFO services are, what is included every month, what it costs and how to get started." schema={[breadcrumbs(trail), faqPage(ALL_FAQ)]}>
+  <PageHero eyebrow="Questions owners ask" title="Frequently asked questions" trail={trail} lead="Straight answers about what we do, what is included every month, what it costs and how to get started." />
+  <Faq items={ALL_FAQ} title="Your questions, answered" eyebrow={SITE.descriptor} />
+  <Cta />
+</Base>

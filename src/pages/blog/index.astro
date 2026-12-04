@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { PILLAR_LABELS } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+import { getPosts, fmtDate } from '../../lib/posts';
+const trail: [string, string][] = [['Blog', '/blog/']];
+const posts = await getPosts();
+---
+<Base title="Blog: cash flow, growth and your numbers" description="Plain answers to the financial questions business owners ask, from Garrett Truman, CPA: cash flow, hiring, financing and reading your numbers." pageType="CollectionPage" schema={[breadcrumbs(trail)]}>
+  <PageHero eyebrow="From Garrett Truman, CPA" title="The TruBasa blog" trail={trail} lead="Each post answers one question a business owner asks, in plain words: cash flow, growth decisions, reading your numbers, financing and exit readiness." />
+  <section class="tight">
+    <div class="wrap">
+      {posts.length === 0 ? <p class="lead">New posts are on the way.</p> : (
+        <ul class="posts">
+          {posts.map((p) => (
+            <li><a href={`/blog/${p.id}/`}>
+              <span class="k">{PILLAR_LABELS[p.data.pillar]}</span>
+              <h2 style="font-family:var(--font-body);font-size:1.15rem;text-transform:none;letter-spacing:0;font-weight:600">{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate)}</time>
+            </a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <Cta />
+</Base>

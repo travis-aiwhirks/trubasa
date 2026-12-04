@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Snapshot from '../../components/Snapshot.astro';
+import Included from '../../components/Included.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, PILLARS, QUESTIONS, CFO_FAQ } from '../../data/site';
+import { breadcrumbs, faqPage, serviceNode } from '../../lib/schema';
+const p = PILLARS[1];
+const trail: [string, string][] = [['Services', '/services/'], [p.name, p.href]];
+---
+<Base title={`${p.name} in ${SITE.city}, ${SITE.region}`} description={`CFO Services for growing businesses in ${SITE.city}: a rolling 13-week cash flow forecast, a three-year forecast and a monthly strategy meeting.`} schema={[breadcrumbs(trail), serviceNode(p), faqPage(CFO_FAQ)]}>
+  <PageHero eyebrow={p.kicker} title={p.name} trail={trail} lead="TruBasa gives your business the financial leadership of an experienced CFO, without the cost of hiring one full-time. Every month you get a rolling 13-week cash flow forecast, an updated three-year forecast, and a strategy meeting to decide on pricing, hiring, financing and growth.">
+    <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href={SITE.ctaHref}>{SITE.cta}</a></div>
+  </PageHero>
+  <section class="tight">
+    <div class="wrap">
+      <div class="hero grid" style="padding:0">
+        <div>
+          <h2>What do CFO services include?</h2>
+          <div class="rule"></div>
+          <ul class="checklist" style="grid-template-columns:1fr">
+            {p.items.map((i) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{i}</li>)}
+          </ul>
+          <p style="margin-top:20px">All of it is built on books you can trust, because we keep them. See <a class="link" href="/accounting-services/">Accounting Services</a>.</p>
+        </div>
+        <Snapshot />
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Which questions does a CFO answer?</h2>
+      <div class="rule"></div>
+      <div class="q-grid">{QUESTIONS.map((q) => <div class="q">"{q}"</div>)}</div>
+      <p class="after"><strong>Every major decision has a financial answer before you make it.</strong> Hire, expand, buy equipment, borrow, sell. We work through it with you in the monthly strategy meeting.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap prose">
+      <h2>Why does a profitable business run out of cash?</h2>
+      <p>Profit and cash are not the same thing. Payroll, loan payments and suppliers come due before your customers pay you. A rolling 13-week cash flow forecast shows the tight week before it arrives, so you have time to act.</p>
+      <h2>Who are CFO services for?</h2>
+      <p>Owner-operators of service-based businesses who have outgrown "the bookkeeper and the tax guy" but cannot justify a full-time CFO: contractors and trades, professional services, field service and other owner-led companies in {SITE.area}.</p>
+    </div>
+  </section>
+  <Included title="CFO Services are one half of every engagement" />
+  <Faq items={CFO_FAQ} />
+  <Cta />
+</Base>

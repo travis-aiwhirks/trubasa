@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <div class="rule"></div>
+      <p class="lead">The page you're looking for isn't here. It may have moved when we rebuilt the site.</p>
+      <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-secondary" href="/services/">See {SITE.descriptor}</a></div>
+    </div>
+  </section>
+</Base>

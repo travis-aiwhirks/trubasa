@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+/TruBasa Client Brief (Branded).html
+/TruBasa Homepage Demo.html

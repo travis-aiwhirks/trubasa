@@ -1,0 +1,24 @@
+---
+import Quote from './Quote.astro';
+import { INCLUDED } from '../data/site';
+const { title = 'Every monthly engagement includes' } = Astro.props as { title?: string };
+---
+<section id="included">
+  <div class="wrap included">
+    <div>
+      <p class="eyebrow">What's included</p>
+      <h2>{title}</h2>
+      <div class="rule"></div>
+      <ul class="checklist">
+        {INCLUDED.map((i) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{i}</li>)}
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="price-note">
+        <div class="lbl">One monthly engagement</div>
+        <p>No hourly clock. One predictable monthly fee covers the accounting and the CFO guidance, so you call when a decision comes up instead of waiting for tax season.</p>
+      </div>
+      <Quote />
+    </div>
+  </div>
+</section>

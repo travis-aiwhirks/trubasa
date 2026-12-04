@@ -1,0 +1,14 @@
+---
+import { METHOD } from '../data/site';
+const { detail = false } = Astro.props as { detail?: boolean };
+---
+<div class="steps">
+  {METHOD.map((s, i) => (
+    <article class="step">
+      <span class="n" aria-hidden="true">{i + 1}</span>
+      <h3>{s.name}</h3>
+      <p>{s.text}</p>
+      {detail && <p class="d">{s.detail}</p>}
+    </article>
+  ))}
+</div>

@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../data/site';
+---
+<Base title="Request received" description="Thanks. Your free assessment request is on its way." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Request received</p>
+      <h1>Thank you</h1>
+      <div class="rule"></div>
+      <p class="lead">Your request is on its way to Garrett. We'll be in touch to schedule your free assessment. If it's urgent, call or text <a class="link" href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+      <div class="cta-row" style="margin-top:26px"><a class="btn btn-secondary" href="/the-trubasa-method/">See how it works</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { SITE } from '../data/site';
+const path = Astro.url.pathname;
+const on = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const tabs = [
+  { href: '/', label: 'Home', icon: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>' },
+  { href: '/services/', label: 'Services', icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>' },
+  { href: '/the-trubasa-method/', label: 'Method', icon: '<path d="M4 19V5M4 15l5-4 4 3 7-7"/><path d="M16 7h4v4"/>' },
+  { href: '/about/', label: 'About', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' },
+];
+const tab = (t: (typeof tabs)[number]) => `<a href="${t.href}"${on(t.href) ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>${t.label}</a>`;
+---
+<nav class="tabbar" aria-label="Mobile">
+  <Fragment set:html={tabs.slice(0, 2).map(tab).join('')} />
+  <a href={SITE.ctaHref} class="tab-book" aria-label={SITE.cta}><span class="pill"><svg viewBox="0 0 24 24" style="stroke:#052248" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg></span><span class="lbl">Book</span></a>
+  <Fragment set:html={tabs.slice(2).map(tab).join('')} />
+</nav>

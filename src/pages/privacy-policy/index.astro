@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const trail: [string, string][] = [['Privacy policy', '/privacy-policy/']];
+---
+<Base title="Privacy policy" description={`How ${SITE.legalName} collects, uses and protects the information you share through trubasa.com.`} schema={[breadcrumbs(trail)]}>
+  <PageHero eyebrow="Legal" title="Privacy policy" trail={trail} lead={`This policy explains what ${SITE.legalName} ("TruBasa", "we") collects through trubasa.com and how we use it.`} />
+  <section class="tight">
+    <div class="wrap prose">
+      <p>Last updated December 4, 2026.</p>
+      <h2>What we collect</h2>
+      <p>When you send the form on our contact page we receive what you enter: your name, business name, email address, phone number if you give one, and your message. We do not ask for financial account details through this website, and you should not send them through the form.</p>
+      <h2>How we use it</h2>
+      <p>We use what you send to reply to you and to schedule your free assessment. We do not sell your information, and we do not share it with anyone for their marketing.</p>
+      <h2>Service providers</h2>
+      <p>The contact form is delivered to our inbox by Web3Forms, and the site is hosted by Railway behind Cloudflare. These providers process data on our behalf and keep standard server logs, such as IP address and browser type, to run and protect the service.</p>
+      <h2>Cookies and analytics</h2>
+      <p>This website does not set advertising cookies. If we add analytics, we will update this policy first.</p>
+      <h2>Keeping and deleting your information</h2>
+      <p>We keep enquiries for as long as needed to respond and to maintain our business records. To ask what we hold about you, or to have it corrected or deleted, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2>Contact</h2>
+      <p>{SITE.legalName}, {SITE.city}, {SITE.state}. <a href={SITE.phoneHref}>{SITE.phone}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+</Base>

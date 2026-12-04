@@ -1,0 +1,14 @@
+---
+interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string }
+const { items, title = 'Frequently asked questions', eyebrow = 'Questions owners ask' } = Astro.props;
+---
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <div class="rule"></div>
+    <div class="faq">
+      {items.map(({ q, a }, i) => <details open={i === 0}><summary>{q}<span class="pm" aria-hidden="true">+</span></summary><p>{a}</p></details>)}
+    </div>
+  </div>
+</section>

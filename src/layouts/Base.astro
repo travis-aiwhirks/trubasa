@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/cinzel';
+import '@fontsource/poppins/latin-300.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-400-italic.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '../styles/global.css';
+import TabBar from '../components/TabBar.astro';
+import mark from '../assets/logo-mark.png';
+import { SITE, NAV, PILLARS, PROD_URL } from '../data/site';
+import { baseGraph, ids } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  fullTitle?: string;
+  schema?: object[];
+  type?: 'website' | 'article';
+  pageType?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ContactPage' | 'FAQPage';
+  noindex?: boolean;
+}
+
+const { title, description, fullTitle = `${title} | ${SITE.name}`, schema = [], type = 'website', pageType = 'WebPage', noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const blockIndex = noindex || Astro.site!.hostname !== new URL(PROD_URL).hostname;
+const canonical = new URL(path, PROD_URL).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
+const webPage = {
+  '@type': pageType,
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': ids.website },
+  about: { '@id': ids.org },
+};
+const graph = { '@context': 'https://schema.org', '@graph': [...baseGraph(), ...(noindex ? [] : [webPage]), ...schema] };
+const current = (href: string) => path.startsWith(href);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {blockIndex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#052248">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml">
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:locale" content={SITE.locale}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${SITE.name} ${SITE.descriptor}. ${SITE.tagline}`}>
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+        <img src={mark.src} width={mark.width} height={mark.height} alt="">
+        <span class="wordmark"><span class="name">TRUBASA</span><span class="tag">{SITE.descriptor}</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        {NAV.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn-primary header-cta" href={SITE.ctaHref}><span class="long">{SITE.cta}</span><span class="short">Free assessment</span></a>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src={mark.src} width={mark.width} height={mark.height} alt="" loading="lazy"><span class="wordmark"><span class="name">TRUBASA</span><span class="tag">{SITE.descriptor}</span></span></a>
+          <p style="margin-top:14px;max-width:34ch">Accurate books. Executive-level financial leadership. One monthly partner for growing businesses.</p>
+        </div>
+        <div><h2 class="fh">Services</h2><ul><li><a href="/services/">{SITE.descriptor}</a></li>{PILLARS.map((p) => <li><a href={p.href}>{p.name}</a></li>)}<li><a href="/the-trubasa-method/">The TruBasa Method</a></li></ul></div>
+        <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Garrett</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div><h2 class="fh">Contact</h2><ul><li><a href={SITE.phoneHref}>{SITE.phone}</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li><li>{SITE.city}, {SITE.region} &amp; surrounding area</li></ul></div>
+      </div>
+      <div class="legal"><span>© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></span></div>
+    </div>
+  </footer>
+  <TabBar />
+</body>
+</html>

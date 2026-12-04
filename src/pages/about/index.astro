@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Quote from '../../components/Quote.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, FOUNDER, VALUES } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const trail: [string, string][] = [['About', '/about/']];
+---
+<Base title={`About ${FOUNDER.display}`} description={`${FOUNDER.display}, is the President of TruBasa: 20+ years in accounting, auditing and financial leadership, and 130+ financial statement audits.`} pageType="AboutPage" schema={[breadcrumbs(trail)]}>
+  <PageHero eyebrow="Your financial partner" title="About TruBasa" trail={trail} lead={`TruBasa is an ${SITE.descriptor} firm in ${SITE.city}, ${SITE.state}, led by ${FOUNDER.display}. We give growing service-based businesses accurate monthly books and the financial leadership of an experienced CFO.`} />
+  <section class="tight">
+    <div class="wrap about">
+      <div class="portrait" role="img" aria-label={`Portrait placeholder for ${FOUNDER.name}`}>
+        <div class="ph">Headshot<br>goes here</div>
+      </div>
+      <div id="garrett-truman">
+        <h2 class="name">{FOUNDER.display}</h2>
+        <div class="role">{FOUNDER.title}</div>
+        <div class="prose">
+          <p>{FOUNDER.bio}</p>
+          <ul>
+            <li>20+ years in accounting, auditing, financial leadership and consulting</li>
+            <li>130+ financial statement audits</li>
+            <li>Ran the finance department of a privately owned portfolio company</li>
+          </ul>
+          <p>Most owners hear from their accountant once a year at tax time. TruBasa's view is that you deserve better: a partner every month who looks forward, not just back.</p>
+          <p><a href={FOUNDER.linkedin} rel="noopener">Garrett on LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Core values</p>
+      <h2>What does TruBasa stand for?</h2>
+      <div class="rule"></div>
+      <ul class="values" style="font-size:1.02rem">
+        {VALUES.map((v) => <li><span><b>{v.name}</b> {v.text}</span></li>)}
+      </ul>
+      <div style="margin-top:36px;max-width:720px"><Quote /></div>
+    </div>
+  </section>
+  <Cta />
+</Base>

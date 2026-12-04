@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { FOUNDER, PILLAR_LABELS } from '../../data/site';
+import { blogPosting, breadcrumbs, faqPage } from '../../lib/schema';
+import { getPosts, fmtDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: posts.filter((p) => p.id !== post.id).sort((a, b) => Number(b.data.pillar === post.data.pillar) - Number(a.data.pillar === post.data.pillar))[0] } }));
+}
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const trail: [string, string][] = [['Blog', '/blog/'], [d.title, `/blog/${post.id}/`]];
+const schema = [breadcrumbs(trail), blogPosting({ slug: post.id, ...d }), ...(d.faq.length ? [faqPage(d.faq)] : [])];
+---
+<Base title={d.title} description={d.description} type="article" schema={schema}>
+  <article>
+    <PageHero eyebrow={PILLAR_LABELS[d.pillar]} title={d.title} trail={trail}>
+      <p class="byline">
+        <span>By <a href="/about/" rel="author">{FOUNDER.display}</a></span>
+        <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+        {d.updatedDate && <span>Updated <time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate)}</time></span>}
+      </p>
+    </PageHero>
+    <section class="tight">
+      <div class="wrap prose">
+        <Content />
+        <p>Related: <a href="/services/">Accounting &amp; CFO Services</a>{related && <>{' · '}<a href={`/blog/${related.id}/`}>{related.data.title}</a></>}</p>
+      </div>
+    </section>
+  </article>
+  {d.faq.length > 0 && <Faq items={d.faq} title="Quick answers" />}
+  <Cta />
+</Base>

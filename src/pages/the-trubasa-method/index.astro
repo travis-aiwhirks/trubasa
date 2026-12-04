@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Included from '../../components/Included.astro';
+import Cta from '../../components/Cta.astro';
+import { METHOD } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const trail: [string, string][] = [['The TruBasa Method', '/the-trubasa-method/']];
+const howTo = {
+  '@type': 'ItemList',
+  name: 'The TruBasa Method',
+  itemListElement: METHOD.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, description: s.text })),
+};
+---
+<Base title="The TruBasa Method: 4 steps to financial clarity" description="The TruBasa Method is a four-step path to financial clarity: Listen & Align, Untangle & Organize, Strategize & Project, Sustain Success." schema={[breadcrumbs(trail), howTo]}>
+  <PageHero eyebrow="How it works" title="The TruBasa Method" trail={trail} lead="The TruBasa Method is a four-step path to financial clarity: Listen & Align, Untangle & Organize, Strategize & Project, and Sustain Success. It is designed to take the weight off your shoulders so you can focus on what you do best." />
+  <section class="tight method">
+    <div class="wrap">
+      <h2>What are the four steps?</h2>
+      <div class="rule"></div>
+      <Steps detail />
+    </div>
+  </section>
+  <Included title="What you get every month" />
+  <Cta />
+</Base>

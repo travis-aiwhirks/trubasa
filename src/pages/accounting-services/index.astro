@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Included from '../../components/Included.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, PILLARS, ACCOUNTING_FAQ } from '../../data/site';
+import { breadcrumbs, faqPage, serviceNode } from '../../lib/schema';
+const p = PILLARS[0];
+const trail: [string, string][] = [['Services', '/services/'], [p.name, p.href]];
+---
+<Base title={`${p.name} in ${SITE.city}, ${SITE.region}`} description={`Monthly accounting for service-based businesses in ${SITE.city}: transactions recorded, accounts reconciled and financial statements you can trust, every month.`} schema={[breadcrumbs(trail), serviceNode(p), faqPage(ACCOUNTING_FAQ)]}>
+  <PageHero eyebrow={p.kicker} title={p.name} trail={trail} lead={`TruBasa keeps your books accurate every month. We record your transactions daily, reconcile every bank, credit card and balance sheet account, and deliver monthly financial statements that explain what happened and why. It is the foundation for every decision you make.`}>
+    <div class="cta-row" style="margin-top:26px"><a class="btn btn-primary" href={SITE.ctaHref}>{SITE.cta}</a></div>
+  </PageHero>
+  <section class="tight">
+    <div class="wrap">
+      <h2>What do accounting services include?</h2>
+      <div class="rule"></div>
+      <div class="pillars">
+        <article class="pillar">
+          <h3>Every month</h3>
+          <p class="tagline">{p.tagline}</p>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+        </article>
+        <article class="pillar">
+          <h3>Why it matters</h3>
+          <p class="tagline">Accurate books are the start, not the service.</p>
+          <ul>
+            <li>You know whether you made money last month, and where it went</li>
+            <li>Your banker, your tax professional and your attorney work from the same numbers</li>
+            <li>Problems show up while they are still small</li>
+            <li>Your forecast is built on facts instead of guesswork</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap prose">
+      <h2>Why are my financials always late?</h2>
+      <p>In most growing businesses the books are kept by a bookkeeper, an office manager or the owner, after everything else is done. Statements arrive late or not at all, and the accountant is seen once a year at tax time.</p>
+      <p>TruBasa closes your books on a monthly schedule. Then we use them: the same numbers feed your <a href="/cfo-services/">rolling 13-week cash flow forecast and your monthly strategy meeting</a>.</p>
+      <h2>Do you replace my tax professional?</h2>
+      <p>No. We coordinate with your tax professional so they receive clean, reconciled books. We do not give tax advice.</p>
+    </div>
+  </section>
+  <Included title="Accounting is one half of every engagement" />
+  <Faq items={ACCOUNTING_FAQ} />
+  <Cta />
+</Base>

@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Snapshot from '../components/Snapshot.astro';
+import Pillars from '../components/Pillars.astro';
+import Steps from '../components/Steps.astro';
+import Included from '../components/Included.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { SITE, FOUNDER, QUESTIONS, OUTCOMES, VALUES, HOME_FAQ } from '../data/site';
+import { faqPage } from '../lib/schema';
+---
+<Base title={`${SITE.name} ${SITE.descriptor}`} fullTitle={`${SITE.name} | ${SITE.descriptor} in ${SITE.city}, ${SITE.region}`} description={`Accounting & CFO Services in ${SITE.city}, ${SITE.region}. Accurate monthly books plus the financial leadership of an experienced CFO, without the full-time cost.`} schema={[faqPage(HOME_FAQ)]}>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">{SITE.descriptor} · {SITE.city}</p>
+        <h1>Stop guessing.<br><span>Start growing.</span></h1>
+        <div class="rule"></div>
+        <p class="lead">Accurate monthly books plus the financial leadership of an experienced Chief Financial Officer, without the cost of hiring one full-time. Know where your money is going, how much cash you'll have next month, and whether you can afford to grow.</p>
+        <div class="cta-row" style="margin-top:28px">
+          <a class="btn btn-primary" href={SITE.ctaHref}>{SITE.cta}</a>
+          <a class="btn btn-secondary" href="/the-trubasa-method/">See how it works</a>
+        </div>
+        <ul class="trust">
+          <li>CPA-led, 20+ years</li>
+          <li>Monthly strategy meeting</li>
+          <li>Rolling 13-week cash forecast</li>
+        </ul>
+      </div>
+      <Snapshot />
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>You don't need more reports. You need answers.</h2>
+      <div class="rule"></div>
+      <p class="lead">Most business owners don't wake up thinking about balance sheet reconciliations. They wake up thinking:</p>
+      <div class="q-grid" style="margin-top:26px">
+        {QUESTIONS.map((q) => <div class="q">"{q}"</div>)}
+      </div>
+      <p class="after"><strong>Those are CFO questions.</strong> TruBasa answers them every month, from books you can trust, with a plan you can act on.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>{SITE.descriptor}</h2>
+      <div class="rule"></div>
+      <p class="lead">Two parts, one partner. We keep the books accurate so the advice is built on facts, and we sit at the table with you so the numbers turn into decisions.</p>
+      <div style="margin-top:30px"><Pillars /></div>
+    </div>
+  </section>
+
+  <section id="outcomes">
+    <div class="wrap">
+      <p class="eyebrow">What you'll achieve</p>
+      <h2>Decisions based on facts, not guesswork</h2>
+      <div class="rule"></div>
+      <div class="outcomes">
+        {OUTCOMES.map((o, i) => (
+          <article class="outcome">
+            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+            {o.asks && <ul>{o.asks.map((a) => <li>{a}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="method">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>The TruBasa Method</h2>
+      <div class="rule"></div>
+      <p class="lead">A four-step path to financial clarity, designed to take the weight off your shoulders so you can focus on what you do best.</p>
+      <div style="margin-top:30px"><Steps /></div>
+    </div>
+  </section>
+
+  <Included />
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="portrait" role="img" aria-label={`Portrait placeholder for ${FOUNDER.name}`}>
+        <div class="ph">Headshot<br>goes here</div>
+      </div>
+      <div>
+        <p class="eyebrow">Your financial partner</p>
+        <h2 style="font-size:clamp(1.3rem,4vw,1.9rem)">The CFO perspective, every month</h2>
+        <div class="rule"></div>
+        <div class="name">{FOUNDER.display}</div>
+        <div class="role">{FOUNDER.title}</div>
+        <p>{FOUNDER.bio} Most owners hear from their accountant once a year at tax time. TruBasa's view is that you deserve better: a partner who looks forward, not just back.</p>
+        <ul class="values">
+          {VALUES.map((v) => <li><span><b>{v.name}</b> {v.text}</span></li>)}
+        </ul>
+        <p style="margin-top:18px"><a class="link" href="/about/">More about Garrett</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={HOME_FAQ} />
+  <Cta />
+</Base>
